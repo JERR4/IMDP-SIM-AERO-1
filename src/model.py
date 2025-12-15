@@ -43,7 +43,7 @@ class ShiftCalendar:
     def next_boundary(self, t_min: float) -> float:
         """Ближайшая граница (начало/конец интервала) строго после t_min."""
         base_day = math.floor(t_min / (24 * 60))
-        for k in range(0, 14):  # хватает, чтобы перепрыгнуть выходные
+        for k in range(0, 14):
             day = base_day + k
             dow = day % 7
             day_start = day * 24 * 60
@@ -190,8 +190,6 @@ class AssemblyLineSim:
             active = max(active, 1)
             return self.cfg.shared_workforce_size / active
 
-        # Важно: если station_slots=2, мы НЕ создаём “магически” 16 механиков.
-        # Делим 8 на 2 слота (можно поменять политику позже).
         return self.cfg.mechanics_per_station / self.station_slots
 
     def _advance_station_timers(self, t0: float, t1: float):

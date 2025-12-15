@@ -25,9 +25,8 @@ STATIONS = (1, 2, 3, 4, 5)
 def default_tasks() -> Dict[str, Dict[int, List[Task]]]:
     """
     Синтетические данные (похоже на реальность: 5..20 задач на участок, seq-группы).
-    Замените на свои реальные трудоёмкости, когда появятся.
     """
-    # Базовый профиль SA101 (и SA103 по условию можно приравнять к SA101)
+    # Базовый профиль
     sa101: Dict[int, List[Task]] = {
         1: [
             Task("W1-A", 6.0, 1), Task("W1-B", 5.0, 1), Task("W1-C", 4.0, 1),
@@ -56,7 +55,7 @@ def default_tasks() -> Dict[str, Dict[int, List[Task]]]:
         ],
     }
 
-    # SA102 — немного «тяжелее» на некоторых участках (пример)
+    # SA102
     sa102: Dict[int, List[Task]] = {}
     for s, tasks in sa101.items():
         bump = 1.08 if s in (2, 4) else 1.03
